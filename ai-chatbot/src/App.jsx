@@ -72,10 +72,10 @@ function App() {
   };
 
   return (
-    <div className="flex h-screen bg-white">
+    <div className="flex flex-col md:flex-row h-screen bg-white">
 
       {/* Sidebar */}
-      <div className="w-48 py-4 flex flex-col border-r">
+      <div className="hidden md:flex w-48 py-4 flex-col border-r">
 
         <button
           onClick={() => {
@@ -117,12 +117,12 @@ function App() {
       </div>
 
       {/* Main Area */}
-      <div className="flex-1 flex flex-col overflow-y-auto">
+      <div className="flex-1 flex flex-col overflow-y-auto w-full">
 
         {messages.length === 0 ? (
           <div className="flex flex-col items-center justify-center h-full w-full">
-            <div className="w-full max-w-2xl text-center">
-              <h1 className="text-2xl font-semibold mb-6">
+            <div className="w-full max-w-2xl text-center px-4">
+              <h1 className="text-xl md:text-2xl font-semibold mb-6 text-center px-4">
                 What’s on the agenda today?
               </h1>
               <InputBox sendMessage={sendMessage} />
